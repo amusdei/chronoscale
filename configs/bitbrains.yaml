@@ -1,0 +1,22 @@
+data:
+  kaggle_handle: "gauravdhamane/gwa-bitbrains"
+  n_vms: 20
+  interval_minutes: 5
+  horizon_steps: 3           # 3 x 5 min = 15-minute lead time
+  train_ratio: 0.70
+  val_ratio: 0.15
+  threshold_sigma: 1.5       # mean_train + 1.5 * std_train
+
+model:
+  random_state: 42
+  logreg_c_grid: [0.01, 0.1, 1.0, 10.0]
+  gb_learning_rates: [0.05, 0.1]
+  gb_max_depths: [4, 6]
+  gb_max_iter: 300
+  threshold_min: 0.10
+  threshold_max: 0.90
+  threshold_steps: 81
+
+artifacts:
+  output_dir: "artifacts"
+  bundle_name: "chronoscale_gb_v1.joblib"
